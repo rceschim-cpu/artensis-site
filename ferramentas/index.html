@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas · Artensis</title>
+<meta name="description" content="Mapeador de Maturidade e Fábrica de Agentes: duas ferramentas gratuitas da Artensis para mapear um processo e gerar agentes de IA para ele.">
+<meta property="og:title" content="Ferramentas Artensis · Mapeador de Maturidade e Fábrica de Agentes">
+<meta property="og:description" content="Mapeie um processo, descubra o nível de IA de cada fase e gere os agentes para subir esse nível. Grátis.">
+<meta property="og:image" content="https://artensis.com.br/og.jpg">
+<meta property="og:url" content="https://artensis.com.br/ferramentas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<style>
+  :root { --deep:#0D261C; --mid:#1B4431; --acc:#B8EE4A; --accd:#5C8A1C; --light:#F2F5EC; --ink:#0F271D; --muted:#4A5A52; --line:#D5DDCF; --err:#B3261E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Outfit, Arial, sans-serif; font-weight: 300; color: var(--ink); background: var(--light); }
+  a { color: inherit; }
+  b, strong { font-weight: 600; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  nav.top { position: sticky; top: 0; z-index: 50; background: rgba(13,38,28,.95); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  nav.top .logo svg { height: 30px; width: auto; display: block; }
+  nav.top .links { display: flex; gap: 24px; align-items: center; color: #fff; font-size: 15px; }
+  nav.top .links a { text-decoration: none; opacity: .85; }
+  .btn { display: inline-block; border: none; cursor: pointer; font-family: inherit; border-radius: 999px; padding: 14px 26px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn.pri { background: var(--acc); color: var(--deep); }
+  .btn.pri:disabled { opacity: .6; cursor: wait; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid var(--acc); border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 400; }
+  .tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); display: inline-block; }
+  .hl { color: var(--acc); font-weight: 600; }
+
+  .hero { background: linear-gradient(135deg, var(--mid) 0%, var(--deep) 70%); color: #fff; position: relative; overflow: hidden; padding: 64px 0 80px; }
+  .arcs { position: absolute; border-radius: 50%; border: 1.5px solid rgba(184,238,74,.16); pointer-events: none; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: start; position: relative; }
+  h1 { font-weight: 300; font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin: 22px 0 18px; letter-spacing: -.01em; }
+  .lead { font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 560px; margin: 0 0 28px; }
+  .tools { display: grid; gap: 14px; max-width: 560px; }
+  .tool { display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start; background: rgba(255,255,255,.05); border: 1px solid rgba(184,238,74,.22); border-radius: 18px; padding: 18px; }
+  .tool .n { font-size: 30px; font-weight: 600; color: var(--acc); line-height: 1; }
+  .tool b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .tool p { margin: 0; color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.5; }
+  .free { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.7); }
+
+  .card { background: #fff; color: var(--ink); border-radius: 22px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--light); border-radius: 999px; padding: 4px; margin-bottom: 22px; }
+  .tabs button { font-family: inherit; font-size: 15px; font-weight: 600; border: none; background: none; padding: 10px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+  .tabs button.sel { background: var(--deep); color: #fff; }
+  form { display: grid; gap: 12px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: grid; gap: 5px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  label em { font-style: normal; font-size: 12px; opacity: .75; margin-left: 4px; }
+  input, select { font-family: inherit; font-size: 16px; font-weight: 400; color: var(--ink); padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%; }
+  input:focus, select:focus { outline: none; border-color: var(--accd); box-shadow: 0 0 0 3px rgba(184,238,74,.35); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; }
+  .check input { width: auto; margin-top: 2px; accent-color: var(--accd); }
+  .msg { font-size: 14px; min-height: 1.2em; margin: 2px 0 0; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--accd); }
+  .link { background: none; border: none; font-family: inherit; font-size: 14px; color: var(--accd); text-decoration: underline; cursor: pointer; padding: 0; justify-self: start; }
+  .fine { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 6px 0 0; }
+  .hidden { display: none !important; }
+  .loading { min-height: 60vh; display: grid; place-items: center; font-size: 18px; color: var(--muted); }
+
+  .how { padding: 72px 0; }
+  .how h2 { font-weight: 300; font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 26px; }
+  .how .hld { color: var(--accd); font-weight: 600; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps div { background: #fff; border-radius: 18px; padding: 24px; border-top: 5px solid var(--acc); }
+  .steps b { display: block; font-size: 18px; margin: 8px 0 6px; }
+  .steps span { color: var(--accd); font-weight: 600; font-size: 14px; letter-spacing: .1em; }
+  .steps p { margin: 0; color: var(--muted); line-height: 1.5; }
+  footer { background: var(--deep); color: rgba(255,255,255,.7); padding: 28px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer svg { height: 24px; width: auto; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 32px; }
+    .steps { grid-template-columns: 1fr; }
+    nav.top .links a.hide-m { display: none; }
+  }
+  @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } .card { padding: 22px; } .wrap { padding: 0 20px; } }
+</style>
+</head>
+<body>
+<div id="pagina">
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Artensis, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 499.30 111.04"  role="img" aria-label="artensis"><g id="simbolo" transform="translate(12.00 1.69) scale(1.7188)"><path id="faceta-esquerda" d="M32 6 L8 56 H28 L32 46 Z" fill="#B8EE4A"/><path id="faceta-direita" d="M32 6 L56 56 H36 L32 46 Z" fill="#5C8A1C"/><circle id="no" cx="32" cy="34" r="6.5" fill="#0D261C" stroke="#B8EE4A" stroke-width="3"/></g><g id="nome" transform="translate(144.00 97.94)"><path id="art" d="M27.5 1.0Q20.8 1.0 15.5 -2.25Q10.200000000000001 -5.5 7.15 -11.0Q4.1000000000000005 -16.5 4.1000000000000005 -23.400000000000002Q4.1000000000000005 -30.400000000000002 7.15 -35.95Q10.200000000000001 -41.5 15.5 -44.75Q20.8 -48.0 27.400000000000002 -48.0Q32.800000000000004 -48.0 37.050000000000004 -45.85Q41.300000000000004 -43.7 43.95 -39.85Q46.6 -36.0 47.2 -30.900000000000002V-16.2Q46.6 -11.100000000000001 43.95 -7.200000000000001Q41.300000000000004 -3.3000000000000003 37.050000000000004 -1.1500000000000001Q32.800000000000004 1.0 27.5 1.0ZM28.6 -5.7Q35.9 -5.7 40.35 -10.6Q44.800000000000004 -15.5 44.800000000000004 -23.5Q44.800000000000004 -28.8 42.75 -32.85Q40.7 -36.9 37.05 -39.150000000000006Q33.4 -41.400000000000006 28.5 -41.400000000000006Q23.5 -41.400000000000006 19.65 -39.10000000000001Q15.8 -36.800000000000004 13.55 -32.75Q11.3 -28.700000000000003 11.3 -23.5Q11.3 -18.3 13.55 -14.3Q15.8 -10.3 19.700000000000003 -8.0Q23.6 -5.7 28.6 -5.7ZM44.400000000000006 0.0V-12.600000000000001L45.800000000000004 -24.200000000000003L44.400000000000006 -35.5V-47.0H51.400000000000006V0.0Z M63.6 0.0V-47.0H70.6V0.0ZM70.6 -27.400000000000002 67.7 -28.700000000000003Q67.7 -37.6 72.05000000000001 -42.8Q76.4 -48.0 84.0 -48.0Q87.5 -48.0 90.4 -46.75Q93.30000000000001 -45.5 95.80000000000001 -42.800000000000004L91.2 -37.9Q89.5 -39.800000000000004 87.45 -40.60000000000001Q85.4 -41.400000000000006 82.8 -41.400000000000006Q77.4 -41.400000000000006 74.0 -37.85000000000001Q70.6 -34.300000000000004 70.6 -27.400000000000002Z M108.10000000000001 0.0V-66.8H115.10000000000001V0.0ZM96.2 -40.7V-47.0H126.9V-40.7Z" fill="#B8EE4A"/><path id="ensis" d="M156.3 1.0Q148.70000000000002 1.0 142.8 -2.25Q136.9 -5.5 133.45 -11.200000000000001Q130.0 -16.900000000000002 130.0 -24.200000000000003Q130.0 -31.400000000000002 133.35000000000002 -37.050000000000004Q136.70000000000002 -42.7 142.5 -46.050000000000004Q148.3 -49.400000000000006 155.4 -49.400000000000006Q162.4 -49.400000000000006 167.75 -46.25Q173.10000000000002 -43.1 176.15000000000003 -37.650000000000006Q179.20000000000002 -32.2 179.20000000000002 -25.3Q179.20000000000002 -24.0 179.05 -22.65Q178.9 -21.3 178.5 -19.6L137.9 -19.5V-29.3L172.4 -29.400000000000002L167.10000000000002 -25.3Q166.9 -29.6 165.55 -32.5Q164.20000000000002 -35.4 161.65000000000003 -36.95Q159.10000000000002 -38.5 155.4 -38.5Q151.5 -38.5 148.60000000000002 -36.75Q145.70000000000002 -35.0 144.15 -31.85Q142.6 -28.700000000000003 142.6 -24.400000000000002Q142.6 -20.0 144.25 -16.75Q145.9 -13.5 149.0 -11.75Q152.10000000000002 -10.0 156.20000000000002 -10.0Q159.9 -10.0 162.9 -11.25Q165.9 -12.5 168.10000000000002 -15.0L175.8 -7.300000000000001Q172.3 -3.2 167.25 -1.1Q162.20000000000002 1.0 156.3 1.0Z M217.8 0.0V-27.700000000000003Q217.8 -32.0 215.10000000000002 -34.7Q212.4 -37.4 208.1 -37.4Q205.3 -37.4 203.10000000000002 -36.2Q200.9 -35.0 199.65 -32.8Q198.4 -30.6 198.4 -27.700000000000003L193.3 -30.3Q193.3 -36.0 195.75 -40.25Q198.2 -44.5 202.55 -46.900000000000006Q206.9 -49.300000000000004 212.4 -49.300000000000004Q217.7 -49.300000000000004 221.89999999999998 -46.650000000000006Q226.1 -44.0 228.5 -39.75Q230.9 -35.5 230.9 -30.6V0.0ZM185.3 0.0V-48.300000000000004H198.4V0.0Z M256.09999999999997 1.1Q252.0 1.1 248.05 0.0Q244.1 -1.1 240.8 -3.05Q237.5 -5.0 235.1 -7.800000000000001L242.89999999999998 -15.700000000000001Q245.39999999999998 -12.9 248.7 -11.5Q252.0 -10.100000000000001 256.0 -10.100000000000001Q259.2 -10.100000000000001 260.85 -11.0Q262.5 -11.9 262.5 -13.700000000000001Q262.5 -15.700000000000001 260.75 -16.8Q259.0 -17.900000000000002 256.2 -18.650000000000002Q253.39999999999998 -19.400000000000002 250.34999999999997 -20.35Q247.29999999999998 -21.3 244.5 -22.85Q241.7 -24.400000000000002 239.95 -27.150000000000002Q238.2 -29.900000000000002 238.2 -34.300000000000004Q238.2 -38.900000000000006 240.45 -42.300000000000004Q242.7 -45.7 246.89999999999998 -47.6Q251.1 -49.5 256.8 -49.5Q262.8 -49.5 267.65 -47.400000000000006Q272.5 -45.300000000000004 275.7 -41.1L267.8 -33.2Q265.59999999999997 -35.9 262.84999999999997 -37.1Q260.09999999999997 -38.300000000000004 256.9 -38.300000000000004Q254.0 -38.300000000000004 252.45 -37.400000000000006Q250.89999999999998 -36.5 250.89999999999998 -34.9Q250.89999999999998 -33.1 252.64999999999998 -32.1Q254.39999999999998 -31.1 257.2 -30.35Q260.0 -29.6 263.04999999999995 -28.650000000000002Q266.09999999999997 -27.700000000000003 268.84999999999997 -26.0Q271.59999999999997 -24.3 273.35 -21.5Q275.1 -18.7 275.1 -14.3Q275.1 -7.2 270.0 -3.05Q264.9 1.1 256.09999999999997 1.1Z M281.90000000000003 0.0V-48.300000000000004H295.1V0.0ZM288.5 -56.1Q285.3 -56.1 283.20000000000005 -58.25Q281.1 -60.400000000000006 281.1 -63.6Q281.1 -66.7 283.20000000000005 -68.9Q285.3 -71.10000000000001 288.5 -71.10000000000001Q291.8 -71.10000000000001 293.85 -68.9Q295.90000000000003 -66.7 295.90000000000003 -63.6Q295.90000000000003 -60.400000000000006 293.85 -58.25Q291.8 -56.1 288.5 -56.1Z M321.3 1.1Q317.20000000000005 1.1 313.25 0.0Q309.3 -1.1 306.0 -3.05Q302.70000000000005 -5.0 300.3 -7.800000000000001L308.1 -15.700000000000001Q310.6 -12.9 313.90000000000003 -11.5Q317.20000000000005 -10.100000000000001 321.20000000000005 -10.100000000000001Q324.40000000000003 -10.100000000000001 326.05000000000007 -11.0Q327.70000000000005 -11.9 327.70000000000005 -13.700000000000001Q327.70000000000005 -15.700000000000001 325.95000000000005 -16.8Q324.20000000000005 -17.900000000000002 321.40000000000003 -18.650000000000002Q318.6 -19.400000000000002 315.55000000000007 -20.35Q312.50000000000006 -21.3 309.70000000000005 -22.85Q306.90000000000003 -24.400000000000002 305.15000000000003 -27.150000000000002Q303.40000000000003 -29.900000000000002 303.40000000000003 -34.300000000000004Q303.40000000000003 -38.900000000000006 305.65000000000003 -42.300000000000004Q307.90000000000003 -45.7 312.1 -47.6Q316.3 -49.5 322.00000000000006 -49.5Q328.00000000000006 -49.5 332.85 -47.400000000000006Q337.70000000000005 -45.300000000000004 340.90000000000003 -41.1L333.00000000000006 -33.2Q330.8 -35.9 328.05 -37.1Q325.3 -38.300000000000004 322.1 -38.300000000000004Q319.20000000000005 -38.300000000000004 317.65000000000003 -37.400000000000006Q316.1 -36.5 316.1 -34.9Q316.1 -33.1 317.85 -32.1Q319.6 -31.1 322.40000000000003 -30.35Q325.20000000000005 -29.6 328.25 -28.650000000000002Q331.3 -27.700000000000003 334.05 -26.0Q336.8 -24.3 338.55000000000007 -21.5Q340.30000000000007 -18.7 340.30000000000007 -14.3Q340.30000000000007 -7.2 335.20000000000005 -3.05Q330.1 1.1 321.3 1.1Z" fill="#FFFFFF"/></g></svg></a>
+    <div class="links">
+      <a class="hide-m" href="/#solucoes">Soluções</a>
+      <a class="hide-m" href="/#metodo">Método</a>
+      <a href="/">Voltar ao site</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="arcs" style="width:820px;height:820px;right:-260px;top:-200px"></div>
+  <div class="arcs" style="width:560px;height:560px;right:-130px;top:-70px"></div>
+  <div class="wrap grid">
+    <div>
+      <span class="tag"><i></i>Ferramentas Artensis</span>
+      <h1>Do processo ao agente, <span class="hl">na prática.</span></h1>
+      <p class="lead">Duas ferramentas gratuitas que trabalham juntas: primeiro você mapeia um processo da sua área, depois gera os agentes de IA que levam cada fase a um nível acima.</p>
+      <div class="tools">
+        <div class="tool"><div class="n">01</div><div><b>Mapeador de Maturidade</b><p>Uma entrevista guiada sobre o processo. Você sai com a matriz de maturidade de IA de cada fase, a nota de prioridade e o plano de ação.</p></div></div>
+        <div class="tool"><div class="n">02</div><div><b>Fábrica de Agentes</b><p>Transforma as fases da matriz, ou a sua rotina, em agentes prontos para Claude, ChatGPT, Gemini ou Copilot, com o ganho de tempo estimado.</p></div></div>
+      </div>
+      <p class="free">Acesso gratuito. As ferramentas usam uma IA conectada com a sua própria chave, que também pode ser gratuita.</p>
+    </div>
+
+    <div class="card" id="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="cadastro" class="sel">Criar acesso</button>
+        <button type="button" role="tab" data-tab="entrar">Entrar</button>
+      </div>
+
+      <form id="f-cadastro" novalidate>
+        <label>Nome<input name="nome" autocomplete="name" required maxlength="120"></label>
+        <label>E-mail de trabalho<input name="email" type="email" autocomplete="email" required></label>
+        <div class="row2">
+          <label>Empresa<input name="empresa" autocomplete="organization" required maxlength="120"></label>
+          <label>Cargo<input name="cargo" autocomplete="organization-title" required maxlength="120"></label>
+        </div>
+        <div class="row2">
+          <label><span>WhatsApp <em>opcional</em></span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="(41) 99999-9999"></label>
+          <label>Tamanho da empresa<select name="porte" required>
+            <option value="">Selecione</option>
+            <option>Até 50 pessoas</option>
+            <option>51 a 200</option>
+            <option>201 a 1.000</option>
+            <option>Mais de 1.000</option>
+          </select></label>
+        </div>
+        <label><span>Crie uma senha <em>mínimo 8 caracteres</em></span><input name="senha" type="password" autocomplete="new-password" required minlength="8"></label>
+        <label class="check"><input type="checkbox" name="aceita_contato" checked> Quero receber conteúdos e um contato da Artensis sobre IA no meu negócio.</label>
+        <button class="btn pri" type="submit">Criar acesso e abrir as ferramentas</button>
+        <p class="msg" id="m-cadastro" role="status"></p>
+        <p class="fine">Usamos seus dados só para liberar o acesso e, se você permitir, para falar com você sobre a Artensis. Para corrigir ou excluir seus dados, chame no <a href="https://wa.me/5541991967375">WhatsApp</a>.</p>
+      </form>
+
+      <form id="f-entrar" class="hidden" novalidate>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+        <button class="btn pri" type="submit">Entrar</button>
+        <button class="link" type="button" id="b-esqueci">Esqueci a senha</button>
+        <p class="msg" id="m-entrar" role="status"></p>
+      </form>
+
+      <form id="f-nova" class="hidden" novalidate>
+        <p style="margin:0 0 4px;font-weight:600;font-size:18px">Crie uma nova senha</p>
+        <label><span>Nova senha <em>mínimo 8 caracteres</em></span><input name="senha" type="password" autocomplete="new-password" required minlength="8"></label>
+        <button class="btn pri" type="submit">Salvar e entrar</button>
+        <p class="msg" id="m-nova" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Como funciona: <span class="hld">três passos, um processo de cada vez.</span></h2>
+    <div class="steps">
+      <div><span>PASSO 1</span><b>Conecte uma IA</b><p>Crie uma chave gratuita (Google Gemini, Groq ou OpenRouter) em poucos minutos. Ela fica só no seu navegador.</p></div>
+      <div><span>PASSO 2</span><b>Mapeie o processo</b><p>Responda a entrevista guiada e veja onde a IA já ajuda, onde pode ajudar e o que priorizar.</p></div>
+      <div><span>PASSO 3</span><b>Gere os agentes</b><p>Leve a matriz para a Fábrica e saia com as instruções dos agentes prontas para usar.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 499.30 111.04"  role="img" aria-label="artensis" style="height:24px;width:auto"><g id="simbolo" transform="translate(12.00 1.69) scale(1.7188)"><path id="faceta-esquerda" d="M32 6 L8 56 H28 L32 46 Z" fill="#B8EE4A"/><path id="faceta-direita" d="M32 6 L56 56 H36 L32 46 Z" fill="#5C8A1C"/><circle id="no" cx="32" cy="34" r="6.5" fill="#0D261C" stroke="#B8EE4A" stroke-width="3"/></g><g id="nome" transform="translate(144.00 97.94)"><path id="art" d="M27.5 1.0Q20.8 1.0 15.5 -2.25Q10.200000000000001 -5.5 7.15 -11.0Q4.1000000000000005 -16.5 4.1000000000000005 -23.400000000000002Q4.1000000000000005 -30.400000000000002 7.15 -35.95Q10.200000000000001 -41.5 15.5 -44.75Q20.8 -48.0 27.400000000000002 -48.0Q32.800000000000004 -48.0 37.050000000000004 -45.85Q41.300000000000004 -43.7 43.95 -39.85Q46.6 -36.0 47.2 -30.900000000000002V-16.2Q46.6 -11.100000000000001 43.95 -7.200000000000001Q41.300000000000004 -3.3000000000000003 37.050000000000004 -1.1500000000000001Q32.800000000000004 1.0 27.5 1.0ZM28.6 -5.7Q35.9 -5.7 40.35 -10.6Q44.800000000000004 -15.5 44.800000000000004 -23.5Q44.800000000000004 -28.8 42.75 -32.85Q40.7 -36.9 37.05 -39.150000000000006Q33.4 -41.400000000000006 28.5 -41.400000000000006Q23.5 -41.400000000000006 19.65 -39.10000000000001Q15.8 -36.800000000000004 13.55 -32.75Q11.3 -28.700000000000003 11.3 -23.5Q11.3 -18.3 13.55 -14.3Q15.8 -10.3 19.700000000000003 -8.0Q23.6 -5.7 28.6 -5.7ZM44.400000000000006 0.0V-12.600000000000001L45.800000000000004 -24.200000000000003L44.400000000000006 -35.5V-47.0H51.400000000000006V0.0Z M63.6 0.0V-47.0H70.6V0.0ZM70.6 -27.400000000000002 67.7 -28.700000000000003Q67.7 -37.6 72.05000000000001 -42.8Q76.4 -48.0 84.0 -48.0Q87.5 -48.0 90.4 -46.75Q93.30000000000001 -45.5 95.80000000000001 -42.800000000000004L91.2 -37.9Q89.5 -39.800000000000004 87.45 -40.60000000000001Q85.4 -41.400000000000006 82.8 -41.400000000000006Q77.4 -41.400000000000006 74.0 -37.85000000000001Q70.6 -34.300000000000004 70.6 -27.400000000000002Z M108.10000000000001 0.0V-66.8H115.10000000000001V0.0ZM96.2 -40.7V-47.0H126.9V-40.7Z" fill="#B8EE4A"/><path id="ensis" d="M156.3 1.0Q148.70000000000002 1.0 142.8 -2.25Q136.9 -5.5 133.45 -11.200000000000001Q130.0 -16.900000000000002 130.0 -24.200000000000003Q130.0 -31.400000000000002 133.35000000000002 -37.050000000000004Q136.70000000000002 -42.7 142.5 -46.050000000000004Q148.3 -49.400000000000006 155.4 -49.400000000000006Q162.4 -49.400000000000006 167.75 -46.25Q173.10000000000002 -43.1 176.15000000000003 -37.650000000000006Q179.20000000000002 -32.2 179.20000000000002 -25.3Q179.20000000000002 -24.0 179.05 -22.65Q178.9 -21.3 178.5 -19.6L137.9 -19.5V-29.3L172.4 -29.400000000000002L167.10000000000002 -25.3Q166.9 -29.6 165.55 -32.5Q164.20000000000002 -35.4 161.65000000000003 -36.95Q159.10000000000002 -38.5 155.4 -38.5Q151.5 -38.5 148.60000000000002 -36.75Q145.70000000000002 -35.0 144.15 -31.85Q142.6 -28.700000000000003 142.6 -24.400000000000002Q142.6 -20.0 144.25 -16.75Q145.9 -13.5 149.0 -11.75Q152.10000000000002 -10.0 156.20000000000002 -10.0Q159.9 -10.0 162.9 -11.25Q165.9 -12.5 168.10000000000002 -15.0L175.8 -7.300000000000001Q172.3 -3.2 167.25 -1.1Q162.20000000000002 1.0 156.3 1.0Z M217.8 0.0V-27.700000000000003Q217.8 -32.0 215.10000000000002 -34.7Q212.4 -37.4 208.1 -37.4Q205.3 -37.4 203.10000000000002 -36.2Q200.9 -35.0 199.65 -32.8Q198.4 -30.6 198.4 -27.700000000000003L193.3 -30.3Q193.3 -36.0 195.75 -40.25Q198.2 -44.5 202.55 -46.900000000000006Q206.9 -49.300000000000004 212.4 -49.300000000000004Q217.7 -49.300000000000004 221.89999999999998 -46.650000000000006Q226.1 -44.0 228.5 -39.75Q230.9 -35.5 230.9 -30.6V0.0ZM185.3 0.0V-48.300000000000004H198.4V0.0Z M256.09999999999997 1.1Q252.0 1.1 248.05 0.0Q244.1 -1.1 240.8 -3.05Q237.5 -5.0 235.1 -7.800000000000001L242.89999999999998 -15.700000000000001Q245.39999999999998 -12.9 248.7 -11.5Q252.0 -10.100000000000001 256.0 -10.100000000000001Q259.2 -10.100000000000001 260.85 -11.0Q262.5 -11.9 262.5 -13.700000000000001Q262.5 -15.700000000000001 260.75 -16.8Q259.0 -17.900000000000002 256.2 -18.650000000000002Q253.39999999999998 -19.400000000000002 250.34999999999997 -20.35Q247.29999999999998 -21.3 244.5 -22.85Q241.7 -24.400000000000002 239.95 -27.150000000000002Q238.2 -29.900000000000002 238.2 -34.300000000000004Q238.2 -38.900000000000006 240.45 -42.300000000000004Q242.7 -45.7 246.89999999999998 -47.6Q251.1 -49.5 256.8 -49.5Q262.8 -49.5 267.65 -47.400000000000006Q272.5 -45.300000000000004 275.7 -41.1L267.8 -33.2Q265.59999999999997 -35.9 262.84999999999997 -37.1Q260.09999999999997 -38.300000000000004 256.9 -38.300000000000004Q254.0 -38.300000000000004 252.45 -37.400000000000006Q250.89999999999998 -36.5 250.89999999999998 -34.9Q250.89999999999998 -33.1 252.64999999999998 -32.1Q254.39999999999998 -31.1 257.2 -30.35Q260.0 -29.6 263.04999999999995 -28.650000000000002Q266.09999999999997 -27.700000000000003 268.84999999999997 -26.0Q271.59999999999997 -24.3 273.35 -21.5Q275.1 -18.7 275.1 -14.3Q275.1 -7.2 270.0 -3.05Q264.9 1.1 256.09999999999997 1.1Z M281.90000000000003 0.0V-48.300000000000004H295.1V0.0ZM288.5 -56.1Q285.3 -56.1 283.20000000000005 -58.25Q281.1 -60.400000000000006 281.1 -63.6Q281.1 -66.7 283.20000000000005 -68.9Q285.3 -71.10000000000001 288.5 -71.10000000000001Q291.8 -71.10000000000001 293.85 -68.9Q295.90000000000003 -66.7 295.90000000000003 -63.6Q295.90000000000003 -60.400000000000006 293.85 -58.25Q291.8 -56.1 288.5 -56.1Z M321.3 1.1Q317.20000000000005 1.1 313.25 0.0Q309.3 -1.1 306.0 -3.05Q302.70000000000005 -5.0 300.3 -7.800000000000001L308.1 -15.700000000000001Q310.6 -12.9 313.90000000000003 -11.5Q317.20000000000005 -10.100000000000001 321.20000000000005 -10.100000000000001Q324.40000000000003 -10.100000000000001 326.05000000000007 -11.0Q327.70000000000005 -11.9 327.70000000000005 -13.700000000000001Q327.70000000000005 -15.700000000000001 325.95000000000005 -16.8Q324.20000000000005 -17.900000000000002 321.40000000000003 -18.650000000000002Q318.6 -19.400000000000002 315.55000000000007 -20.35Q312.50000000000006 -21.3 309.70000000000005 -22.85Q306.90000000000003 -24.400000000000002 305.15000000000003 -27.150000000000002Q303.40000000000003 -29.900000000000002 303.40000000000003 -34.300000000000004Q303.40000000000003 -38.900000000000006 305.65000000000003 -42.300000000000004Q307.90000000000003 -45.7 312.1 -47.6Q316.3 -49.5 322.00000000000006 -49.5Q328.00000000000006 -49.5 332.85 -47.400000000000006Q337.70000000000005 -45.300000000000004 340.90000000000003 -41.1L333.00000000000006 -33.2Q330.8 -35.9 328.05 -37.1Q325.3 -38.300000000000004 322.1 -38.300000000000004Q319.20000000000005 -38.300000000000004 317.65000000000003 -37.400000000000006Q316.1 -36.5 316.1 -34.9Q316.1 -33.1 317.85 -32.1Q319.6 -31.1 322.40000000000003 -30.35Q325.20000000000005 -29.6 328.25 -28.650000000000002Q331.3 -27.700000000000003 334.05 -26.0Q336.8 -24.3 338.55000000000007 -21.5Q340.30000000000007 -18.7 340.30000000000007 -14.3Q340.30000000000007 -7.2 335.20000000000005 -3.05Q330.1 1.1 321.3 1.1Z" fill="#FFFFFF"/></g></svg>
+    <span>IA feita à mão, valor em escala. · <a href="/">artensis.com.br</a></span>
+  </div>
+</footer>
+</div>
+<div class="loading hidden" id="carregando">Abrindo as ferramentas…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var URL_SB = 'https://eiihpyzihiqhhwirqwxe.supabase.co';
+  var CHAVE = 'sb_publishable_9KFRXtMF4ZKIpoZPUGrLzg_uEwiHBnR';
+  var sb = window.supabase.createClient(URL_SB, CHAVE, { auth: { storageKey: 'artensis-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var $ = function (s) { return document.querySelector(s); };
+  var abrindo = false;
+
+  function msg(id, texto, tipo) { var el = $('#' + id); el.textContent = texto || ''; el.className = 'msg ' + (tipo || ''); }
+  function mostra(qual) {
+    ['cadastro', 'entrar', 'nova'].forEach(function (k) { $('#f-' + k).classList.toggle('hidden', k !== qual); });
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('sel', b.dataset.tab === qual); });
+    $('.tabs').classList.toggle('hidden', qual === 'nova');
+  }
+  function traduz(e) {
+    var m = (e && (e.message || e.error_description)) || '';
+    if (/already registered|already been registered|User already/i.test(m)) return 'Este e-mail já tem acesso. Use a aba Entrar.';
+    if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/Email not confirmed/i.test(m)) return 'Confirme o seu e-mail pelo link que enviamos e tente de novo.';
+    if (/Password should be at least|weak/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres, com letras e números.';
+    if (/rate limit|security purposes|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+    if (/valid email|invalid format|Unable to validate email/i.test(m)) return 'Confira o e-mail digitado.';
+    return 'Não deu certo agora. Tente de novo em instantes.';
+  }
+
+  async function abrirFerramentas() {
+    if (abrindo) return; abrindo = true;
+    $('#pagina').classList.add('hidden'); $('#carregando').classList.remove('hidden');
+    var r = await sb.from('artensis_app').select('html').eq('id', 'ferramentas').single();
+    if (r.error || !r.data) {
+      abrindo = false;
+      $('#carregando').classList.add('hidden'); $('#pagina').classList.remove('hidden');
+      mostra('entrar'); msg('m-entrar', 'Não consegui abrir as ferramentas. Entre de novo.', 'err');
+      return;
+    }
+    try { await sb.rpc('artensis_registrar_acesso'); } catch (e) { /* não bloqueia */ }
+    window.artensisSair = async function () { try { await sb.auth.signOut(); } catch (e) { /* segue */ } location.href = '/ferramentas/'; };
+    document.open(); document.write(r.data.html); document.close();
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { mostra(b.dataset.tab); });
+  });
+
+  $('#f-cadastro').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var f = ev.target, d = Object.fromEntries(new FormData(f));
+    if (!d.nome || !d.email || !d.empresa || !d.cargo || !d.porte) return msg('m-cadastro', 'Preencha nome, e-mail, empresa, cargo e tamanho da empresa.', 'err');
+    if ((d.senha || '').length < 8) return msg('m-cadastro', 'A senha precisa ter pelo menos 8 caracteres.', 'err');
+    var bt = f.querySelector('button[type=submit]'); bt.disabled = true; msg('m-cadastro', 'Criando o seu acesso…');
+    var r = await sb.auth.signUp({
+      email: d.email.trim(), password: d.senha,
+      options: {
+        emailRedirectTo: location.origin + '/ferramentas/',
+        data: { origem: 'artensis', nome: d.nome.trim(), empresa: d.empresa.trim(), cargo: d.cargo.trim(), whatsapp: (d.whatsapp || '').trim(), porte: d.porte, aceita_contato: !!f.aceita_contato.checked }
+      }
+    });
+    bt.disabled = false;
+    if (r.error) return msg('m-cadastro', traduz(r.error), 'err');
+    if (r.data && r.data.user && Array.isArray(r.data.user.identities) && r.data.user.identities.length === 0) return msg('m-cadastro', 'Este e-mail já tem acesso. Use a aba Entrar.', 'err');
+    if (r.data && r.data.session) return abrirFerramentas();
+    msg('m-cadastro', 'Pronto! Enviamos um link para o seu e-mail. Clique nele para confirmar e abrir as ferramentas.', 'ok');
+  });
+
+  $('#f-entrar').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var f = ev.target, d = Object.fromEntries(new FormData(f));
+    if (!d.email || !d.senha) return msg('m-entrar', 'Informe e-mail e senha.', 'err');
+    var bt = f.querySelector('button[type=submit]'); bt.disabled = true; msg('m-entrar', 'Entrando…');
+    var r = await sb.auth.signInWithPassword({ email: d.email.trim(), password: d.senha });
+    bt.disabled = false;
+    if (r.error) return msg('m-entrar', traduz(r.error), 'err');
+    abrirFerramentas();
+  });
+
+  $('#b-esqueci').addEventListener('click', async function () {
+    var email = $('#f-entrar').email.value.trim();
+    if (!email) return msg('m-entrar', 'Digite o seu e-mail acima e clique de novo em "Esqueci a senha".', 'err');
+    msg('m-entrar', 'Enviando…');
+    var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/ferramentas/' });
+    if (r.error) return msg('m-entrar', traduz(r.error), 'err');
+    msg('m-entrar', 'Se este e-mail tiver acesso, você vai receber um link para criar uma nova senha.', 'ok');
+  });
+
+  $('#f-nova').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var s = ev.target.senha.value;
+    if (s.length < 8) return msg('m-nova', 'A senha precisa ter pelo menos 8 caracteres.', 'err');
+    var r = await sb.auth.updateUser({ password: s });
+    if (r.error) return msg('m-nova', traduz(r.error), 'err');
+    abrirFerramentas();
+  });
+
+  var recuperando = false;
+  sb.auth.onAuthStateChange(function (evento) {
+    if (evento === 'PASSWORD_RECOVERY') { recuperando = true; mostra('nova'); }
+  });
+  if (location.hash === '#entrar') mostra('entrar');
+  sb.auth.getSession().then(function (r) {
+    if (r.data && r.data.session && !recuperando && !/type=recovery/.test(location.hash)) abrirFerramentas();
+  });
+})();
+</script>
+</body>
+</html>
