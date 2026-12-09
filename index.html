@@ -117,6 +117,17 @@
   footer { background: var(--deep); color: rgba(255,255,255,.7); font-size: 14px; padding: 28px 0; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   footer svg { height: 24px; width: auto; display: block; }
+  /* ferramentas */
+  #ferramentas { background: #fff; }
+  .toolsbox { background: linear-gradient(135deg, var(--mid) 0%, var(--deep) 70%); color: #fff; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .toolsbox h2 { margin-top: 18px; }
+  .toolsbox .lead { color: rgba(255,255,255,.82); }
+  .tcards { display: grid; gap: 14px; position: relative; }
+  .tcard { background: rgba(255,255,255,.06); border: 1px solid rgba(184,238,74,.25); border-radius: 18px; padding: 20px 22px; }
+  .tcard span { color: var(--acc); font-weight: 600; font-size: 13px; letter-spacing: .1em; }
+  .tcard b { display: block; font-size: 20px; margin: 6px 0 4px; }
+  .tcard p { margin: 0; color: rgba(255,255,255,.75); line-height: 1.5; font-size: 15px; }
+  @media (max-width: 860px) { .toolsbox { grid-template-columns: 1fr; padding: 32px 24px; } }
 </style>
 </head>
 <body>
@@ -128,6 +139,7 @@
       <a href="#solucoes">Soluções</a>
       <a href="#metodo">Método</a>
       <a href="#atelie">Ateliê</a>
+      <a href="#ferramentas">Ferramentas</a>
       <a href="#sobre">Sobre</a>
       <a class="btn pri" href="#contato" style="padding:10px 20px;font-size:15px">Conversar</a>
     </div>
@@ -207,6 +219,24 @@
       <div style="font-weight:600">Dica da edição</div><div class="bar" style="width:92%"></div><div class="bar" style="width:76%"></div>
       <div style="font-weight:600;margin-top:18px">O que você achou?</div>
       <div style="display:flex;gap:8px;margin-top:10px"><span class="tag lt" style="font-size:13px">Top!</span><span class="tag lt" style="font-size:13px">Ok</span><span class="tag lt" style="font-size:13px">Pode melhorar</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas">
+  <div class="wrap">
+    <div class="toolsbox">
+      <div class="arcs" style="width:700px;height:700px;right:-240px;top:-260px"></div>
+      <div style="position:relative">
+        <span class="tag"><i></i>Ferramentas gratuitas</span>
+        <h2>Comece sozinho: <span class="hl">mapeie um processo e gere os agentes.</span></h2>
+        <p class="lead">As mesmas ferramentas que usamos com os clientes, abertas para você testar no seu processo. Crie um acesso grátis e saia com a matriz de maturidade e os agentes prontos.</p>
+        <a class="btn pri" href="/ferramentas/" style="margin-top:12px">Acessar as ferramentas</a>
+      </div>
+      <div class="tcards">
+        <div class="tcard"><span>01 · MAPEADOR DE MATURIDADE</span><b>Onde a IA entra no seu processo</b><p>Entrevista guiada que gera a matriz de maturidade de cada fase, a nota de prioridade e o plano de ação.</p></div>
+        <div class="tcard"><span>02 · FÁBRICA DE AGENTES</span><b>Os agentes que sobem esse nível</b><p>Transforma a matriz, ou a sua rotina, em agentes prontos para Claude, ChatGPT, Gemini ou Copilot.</p></div>
+      </div>
     </div>
   </div>
 </section>
