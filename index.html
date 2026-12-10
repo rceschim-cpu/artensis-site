@@ -156,7 +156,7 @@
   .vplay:hover span { transform: scale(1.06); }
   .vplay svg { width: 34px; height: 34px; margin-left: 6px; }
   .vplay.off { display: none; }
-  @media (max-width: 860px) { #video { padding: 48px 0 8px; } .vbox { border-radius: 16px; } .vplay span { width: 68px; height: 68px; } }
+  @media (max-width: 860px) { #video { padding: 48px 0 8px; } .vbox { border-radius: 16px; aspect-ratio: 9 / 16; max-width: 440px; max-height: 82vh; margin: 0 auto; } .vplay span { width: 68px; height: 68px; } }
 </style>
 </head>
 <body>
@@ -201,12 +201,12 @@
       </div>
     </div>
     <div class="vbox">
-      <video id="vid" src="artensis-video.mp4" poster="artensis-video-capa.jpg" preload="none" playsinline controls aria-label="Vídeo de apresentação da Artensis com Rafael Ceschim"></video>
+      <video id="vid" src="artensis-video.mp4" poster="artensis-video-capa.jpg" data-h="artensis-video.mp4" data-hp="artensis-video-capa.jpg" data-v="artensis-video-vertical.mp4" data-vp="artensis-video-vertical-capa.jpg" preload="none" playsinline controls aria-label="Vídeo de apresentação da Artensis com Rafael Ceschim"></video>
       <button class="vplay" id="vplay" type="button" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#0D261C"/></svg></span></button>
     </div>
   </div>
 </section>
-<script>(function(){var v=document.getElementById('vid'),b=document.getElementById('vplay');if(!v||!b)return;v.controls=false;b.addEventListener('click',function(){b.classList.add('off');v.controls=true;v.play();});v.addEventListener('play',function(){b.classList.add('off');v.controls=true;});})();</script>
+<script>(function(){var v=document.getElementById('vid'),b=document.getElementById('vplay');if(!v||!b)return;var mq=window.matchMedia('(max-width: 860px)');function escolhe(){if(!v.paused)return;var cel=mq.matches,src=cel?v.dataset.v:v.dataset.h;if(v.getAttribute('src')!==src){v.setAttribute('src',src);v.setAttribute('poster',cel?v.dataset.vp:v.dataset.hp);}}escolhe();if(mq.addEventListener)mq.addEventListener('change',escolhe);v.controls=false;b.addEventListener('click',function(){b.classList.add('off');v.controls=true;v.play();});v.addEventListener('play',function(){b.classList.add('off');v.controls=true;});})();</script>
 
 <section id="problema">
   <div class="wrap">
