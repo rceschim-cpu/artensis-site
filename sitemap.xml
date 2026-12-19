@@ -8,5 +8,12 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://artensis.com.br/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artensis.com.br/en/"/>
   </url>
-  <url><loc>https://artensis.com.br/ferramentas/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://artensis.com.br/ferramentas/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://artensis.com.br/ferramentas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artensis.com.br/en/ferramentas/"/>
+  </url>
+  <url><loc>https://artensis.com.br/en/ferramentas/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://artensis.com.br/ferramentas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artensis.com.br/en/ferramentas/"/>
+  </url>
 </urlset>
